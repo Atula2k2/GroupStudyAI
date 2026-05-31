@@ -1,0 +1,59 @@
+﻿@model GroupStudyAI.Models.TaskItem
+
+<div class="container mt-5">
+
+	<div class="card shadow p-4">
+
+		<h2>
+
+			Task Details
+
+		</h2>
+
+		<hr>
+
+		<h4>
+
+			Title:
+			@Model.Title
+
+		</h4>
+
+		<p>
+
+			Description:
+			@Model.Description
+
+		</p>
+
+		<p>
+
+			Assigned:
+			@Model.User?.FullName
+
+		</p>
+
+		<p>
+
+			Priority:
+			@Model.Priority
+
+		</p>
+
+		<p>
+
+			Status:
+			@Model.Status
+
+		</p>
+
+		<p>
+
+			Progress:
+			@Model.Progress%
+
+		</p>
+
+	</div>
+
+</div>

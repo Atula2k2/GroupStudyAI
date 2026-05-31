@@ -1,0 +1,358 @@
+﻿@{
+	ViewData["Title"] = "Bảng Điều Khiển";
+}
+
+<style>
+
+	body {
+		background: linear-gradient( 135deg, #0f172a, #1e293b, #334155);
+		color: white;
+	}
+
+	.the-card {
+		background: rgba(255,255,255,.10);
+		backdrop-filter: blur(12px);
+		border-radius: 20px;
+		padding: 25px;
+		box-shadow: 0 10px 30px rgba(0,0,0,.35);
+		margin-bottom: 20px;
+	}
+
+	.so-lon {
+		font-size: 42px;
+		font-weight: 700;
+	}
+
+	.nut-sidebar {
+		width: 100%;
+		margin-bottom: 12px;
+		height: 55px;
+		font-size: 18px;
+		border-radius: 15px;
+	}
+
+	.table {
+		color: white;
+	}
+
+</style>
+
+<div class="container-fluid mt-4">
+
+	<div class="row">
+
+		<div class="col-md-2">
+
+			<div class="the-card">
+
+				<h3>
+
+					📊 Bảng Điều Khiển
+
+				</h3>
+
+				<hr>
+
+				<a asp-controller="Group"
+				   asp-action="Index"
+				   class="btn btn-primary nut-sidebar">
+
+					👥 Quản lý nhóm
+
+				</a>
+
+				<a asp-controller="Task"
+				   asp-action="Index"
+				   class="btn btn-success nut-sidebar">
+
+					📋 Công việc
+
+				</a>
+
+				<a asp-controller="Document"
+				   asp-action="Index"
+				   class="btn btn-dark nut-sidebar">
+
+					📁 Tài liệu
+
+				</a>
+
+				<a asp-controller="AI"
+				   asp-action="Index"
+				   class="btn btn-warning nut-sidebar">
+
+					🤖 AI phân công
+
+				</a>
+
+				<a asp-controller="Account"
+				   asp-action="Logout"
+				   class="btn btn-danger nut-sidebar">
+
+					🚪 Đăng xuất
+
+				</a>
+
+			</div>
+
+		</div>
+
+		<div class="col-md-10">
+
+			<h1>
+
+				🚀 HỆ THỐNG QUẢN LÝ NHÓM HỌC TẬP AI
+
+			</h1>
+
+			<p>
+
+				Xin chào
+
+				<b>
+
+					@Context.Session.GetString(
+					"UserEmail")
+
+				</b>
+
+			</p>
+
+			<div class="row">
+
+				<div class="col-md-3">
+
+					<div class="the-card">
+
+						Người dùng
+
+						<div class="so-lon">
+
+							@ViewBag.TotalUsers
+
+						</div>
+
+					</div>
+
+				</div>
+
+				<div class="col-md-3">
+
+					<div class="the-card">
+
+						Nhóm học tập
+
+						<div class="so-lon">
+
+							@ViewBag.TotalGroups
+
+						</div>
+
+					</div>
+
+				</div>
+
+				<div class="col-md-3">
+
+					<div class="the-card">
+
+						Công việc
+
+						<div class="so-lon">
+
+							@ViewBag.TotalTasks
+
+						</div>
+
+					</div>
+
+				</div>
+
+				<div class="col-md-3">
+
+					<div class="the-card">
+
+						Tài liệu
+
+						<div class="so-lon">
+
+							@ViewBag.TotalDocuments
+
+						</div>
+
+					</div>
+
+				</div>
+
+			</div>
+
+			<div class="the-card">
+
+				<h3>
+
+					📈 Tiến độ hoàn thành công việc
+
+				</h3>
+
+				@{
+					int tong =
+					ViewBag.TotalTasks;
+
+					int hoanThanh =
+					ViewBag.DoneTasks;
+
+					int phanTram =
+					tong == 0
+					? 0
+					: (hoanThanh * 100) / tong;
+				}
+
+				<div class="progress"
+					 style="height:30px;">
+
+					<div class="progress-bar
+						bg-success"
+						 style="width:@phanTram%">
+
+						@phanTram%
+
+					</div>
+
+				</div>
+
+			</div>
+
+			<div class="row">
+
+				<div class="col-md-6">
+
+					<div class="the-card">
+
+						<h3>
+
+							📋 Công việc mới nhất
+
+						</h3>
+
+						<table class="table">
+
+							<tr>
+
+								<th>Tên công việc</th>
+								<th>Trạng thái</th>
+
+							</tr>
+
+							@foreach (var t
+							in ViewBag.RecentTasks)
+							{
+								<tr>
+
+									<td>
+
+										@t.Title
+
+									</td>
+
+									<td>
+
+										@t.Status
+
+									</td>
+
+								</tr>
+							}
+
+						</table>
+
+					</div>
+
+				</div>
+
+				<div class="col-md-6">
+
+					<div class="the-card">
+
+						<h3>
+
+							⏰ Hạn hoàn thành sắp tới
+
+						</h3>
+
+						<table class="table">
+
+							<tr>
+
+								<th>Công việc</th>
+								<th>Deadline</th>
+
+							</tr>
+
+							@foreach (var t
+							in ViewBag.UpcomingTasks)
+							{
+								<tr>
+
+									<td>
+
+										@t.Title
+
+									</td>
+
+									<td>
+
+										@t.Deadline
+										.ToShortDateString()
+
+									</td>
+
+								</tr>
+							}
+
+						</table>
+
+					</div>
+
+				</div>
+
+			</div>
+
+			<div class="the-card">
+
+				<h3>
+
+					📁 Tài liệu mới tải lên
+
+				</h3>
+
+				<table class="table">
+
+					<tr>
+
+						<th>Tên tài liệu</th>
+
+					</tr>
+
+					@foreach (var d
+					in ViewBag.RecentDocs)
+					{
+						<tr>
+
+							<td>
+
+								📄 @d.FileName
+
+							</td>
+
+						</tr>
+					}
+
+				</table>
+
+			</div>
+
+		</div>
+
+	</div>
+
+</div>

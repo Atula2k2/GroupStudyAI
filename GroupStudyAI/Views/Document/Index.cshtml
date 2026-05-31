@@ -1,0 +1,61 @@
+﻿@model List<GroupStudyAI.Models.Document>
+
+<div class="container mt-5">
+
+	<h2>
+
+		Chia sẻ tài liệu
+
+	</h2>
+
+	<a asp-action="Upload"
+	   class="btn btn-success mb-3">
+
+		+ Upload File
+
+	</a>
+
+	<table class="table table-bordered">
+
+		<tr>
+
+			<th>ID</th>
+			<th>File</th>
+			<th>Action</th>
+
+		</tr>
+
+		@foreach (var d in Model)
+		{
+			<tr>
+
+				<td>@d.Id</td>
+
+				<td>@d.FileName</td>
+
+				<td>
+
+					<a asp-action="Download"
+					   asp-route-id="@d.Id"
+					   class="btn btn-primary">
+
+						Download
+
+					</a>
+
+					<a asp-action="Delete"
+					   asp-route-id="@d.Id"
+					   class="btn btn-danger">
+
+						Delete
+
+					</a>
+
+				</td>
+
+			</tr>
+		}
+
+	</table>
+
+</div>

@@ -1,0 +1,64 @@
+﻿@model GroupStudyAI.ViewModels.LoginVM
+
+@if (TempData["Success"] != null)
+{
+    <script>
+        alert('@TempData["Success"]');
+    </script>
+}
+
+<div class="container mt-5">
+
+    <div class="card p-4 shadow">
+
+        <h2>Đăng nhập</h2>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger">
+
+                @ViewBag.Error
+
+            </div>
+        }
+
+        <form method="post">
+
+            <div class="mb-3">
+
+                <label>Email</label>
+
+                <input asp-for="Email"
+                       class="form-control" />
+
+            </div>
+
+            <div class="mb-3">
+
+                <label>Password</label>
+
+                <input asp-for="Password"
+                       type="password"
+                       class="form-control" />
+
+            </div>
+
+            <button class="btn btn-primary">
+
+                Đăng nhập
+
+            </button>
+
+        </form>
+
+        <br>
+
+        <a asp-action="Register">
+
+            Chưa có tài khoản?
+
+        </a>
+
+    </div>
+
+</div>

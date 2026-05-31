@@ -1,0 +1,65 @@
+﻿@{
+    var tasks = ViewBag.Tasks;
+}
+
+<div class="container mt-5">
+
+    <h2>
+
+        AI Phân Công Công Việc
+
+    </h2>
+
+    @if (TempData["AI"] != null)
+    {
+        <div class="alert alert-success">
+
+            @TempData["AI"]
+
+        </div>
+    }
+
+    <table class="table table-bordered">
+
+        <tr>
+
+            <th>Task</th>
+            <th>Status</th>
+            <th>Action</th>
+
+        </tr>
+
+        @foreach (var t in tasks)
+        {
+            <tr>
+
+                <td>
+
+                    @t.Title
+
+                </td>
+
+                <td>
+
+                    @t.Status
+
+                </td>
+
+                <td>
+
+                    <a asp-action="Assign"
+                       asp-route-id="@t.Id"
+                       class="btn btn-warning">
+
+                        AI Assign
+
+                    </a>
+
+                </td>
+
+            </tr>
+        }
+
+    </table>
+
+</div>

@@ -1,0 +1,154 @@
+﻿@model List<GroupStudyAI.Models.Group>
+
+<div class="container mt-4">
+
+	<h1>
+
+		👥 Quản lý nhóm học tập
+
+	</h1>
+
+	<form method="get">
+
+		<div class="row mb-3">
+
+			<div class="col-md-8">
+
+				<input name="search"
+					   value="@ViewBag.Search"
+					   class="form-control"
+					   placeholder="Tìm tên nhóm..." />
+
+			</div>
+
+			<div class="col-md-4">
+
+				<button class="btn btn-primary">
+
+					🔍 Tìm kiếm
+
+				</button>
+
+				<a asp-action="Create"
+				   class="btn btn-success">
+
+					+ Tạo nhóm
+
+				</a>
+
+			</div>
+
+		</div>
+
+	</form>
+
+	<table class="table
+		table-bordered
+		table-hover">
+
+		<thead class="table-dark">
+
+			<tr>
+
+				<th>ID</th>
+
+				<th>Tên nhóm</th>
+
+				<th>Leader</th>
+
+				<th>Tiến độ</th>
+
+				<th>Thành viên</th>
+
+				<th>Chức năng</th>
+
+			</tr>
+
+		</thead>
+
+		<tbody>
+
+			@foreach (var g in Model)
+			{
+				<tr>
+
+					<td>
+
+						@g.Id
+
+					</td>
+
+					<td>
+
+						@g.GroupName
+
+					</td>
+
+					<td>
+
+						@g.Leader?.FullName
+
+					</td>
+
+					<td>
+
+						<div class="progress">
+
+							<div class="progress-bar
+								bg-success"
+								 style="width:70%">
+
+								70%
+
+							</div>
+
+						</div>
+
+					</td>
+
+					<td>
+
+						@(
+						g.Leader == null
+						? 0
+						: 1
+						)
+
+					</td>
+
+					<td>
+
+						<a asp-action="Details"
+						   asp-route-id="@g.Id"
+						   class="btn btn-info">
+
+							Chi tiết
+
+						</a>
+
+						<a asp-action="Edit"
+						   asp-route-id="@g.Id"
+						   class="btn btn-warning">
+
+							Sửa
+
+						</a>
+
+						<a asp-action="Delete"
+						   asp-route-id="@g.Id"
+						   class="btn btn-danger">
+
+							Xóa
+
+						</a>
+
+					</td>
+
+				</tr>
+			}
+
+		</tbody>
+
+	</table>
+
+</div>

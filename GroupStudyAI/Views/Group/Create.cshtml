@@ -1,0 +1,44 @@
+﻿@model GroupStudyAI.Models.Group
+
+<div class="container mt-5">
+
+	<div class="card shadow p-4">
+
+		<h2>
+
+			➕ Tạo nhóm mới
+
+		</h2>
+
+		<form method="post">
+
+			<input asp-for="GroupName"
+				   class="form-control mb-3"
+				   placeholder="Tên nhóm" />
+
+			<select asp-for="LeaderId"
+					class="form-control mb-3">
+
+				@foreach (var u
+				in ViewBag.Users)
+				{
+					<option value="@u.Id">
+
+						@u.FullName
+
+					</option>
+				}
+
+			</select>
+
+			<button class="btn btn-primary">
+
+				Lưu nhóm
+
+			</button>
+
+		</form>
+
+	</div>
+
+</div>

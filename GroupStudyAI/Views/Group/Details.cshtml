@@ -1,0 +1,108 @@
+﻿@model GroupStudyAI.Models.Group
+
+<div class="container mt-4">
+
+	<div class="card shadow p-4">
+
+		<h2>
+
+			📊 Thông tin nhóm
+
+		</h2>
+
+		<hr>
+
+		<h4>
+
+			Tên nhóm:
+
+			@Model.GroupName
+
+		</h4>
+
+		<h4>
+
+			Leader:
+
+			@Model.Leader?.FullName
+
+		</h4>
+
+		<div class="progress mb-4">
+
+			<div class="progress-bar
+				bg-success"
+				 style="width:75%">
+
+				75%
+
+			</div>
+
+		</div>
+
+		<a asp-action="AddMember"
+		   asp-route-id="@Model.Id"
+		   class="btn btn-success">
+
+			+ Thêm thành viên
+
+		</a>
+
+		<hr>
+
+		<h3>
+
+			👥 Danh sách thành viên
+
+		</h3>
+
+		<table class="table
+			table-bordered">
+
+			<tr>
+
+				<th>Họ tên</th>
+
+				<th>Vai trò</th>
+
+				<th>Thao tác</th>
+
+			</tr>
+
+			@foreach (var m
+			in ViewBag.Members)
+			{
+				<tr>
+
+					<td>
+
+						@m.User.FullName
+
+					</td>
+
+					<td>
+
+						@m.Role
+
+					</td>
+
+					<td>
+
+						<a asp-action="RemoveMember"
+						   asp-route-id="@m.Id"
+						   class="btn btn-danger">
+
+							Xóa
+
+						</a>
+
+					</td>
+
+				</tr>
+			}
+
+		</table>
+
+	</div>
+
+</div>

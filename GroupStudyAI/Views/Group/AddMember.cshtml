@@ -1,0 +1,80 @@
+﻿@model GroupStudyAI.Models.GroupMember
+
+<div class="container mt-5">
+
+	<div class="card p-4 shadow">
+
+		<h3>
+
+			Add Member
+
+		</h3>
+
+		<form method="post">
+
+			<input type="hidden"
+				   asp-for="GroupId"
+				   value="@ViewBag.GroupId" />
+
+			<div class="mb-3">
+
+				<label>
+
+					User
+
+				</label>
+
+				<select asp-for="UserId"
+						class="form-control">
+
+					@foreach (var u in ViewBag.Users)
+					{
+						<option value="@u.Id">
+
+							@u.FullName
+
+						</option>
+					}
+
+				</select>
+
+			</div>
+
+			<div class="mb-3">
+
+				<label>
+
+					Role
+
+				</label>
+
+				<select asp-for="Role"
+						class="form-control">
+
+					<option value="Leader">
+
+						Leader
+
+					</option>
+
+					<option value="Member">
+
+						Member
+
+					</option>
+
+				</select>
+
+			</div>
+
+			<button class="btn btn-success">
+
+				Save
+
+			</button>
+
+		</form>
+
+	</div>
+
+</div>

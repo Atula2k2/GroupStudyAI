@@ -1,0 +1,45 @@
+﻿@model GroupStudyAI.Models.Group
+
+<div class="container mt-5">
+
+	<div class="card p-4 shadow">
+
+		<h3>
+
+			Edit Group
+
+		</h3>
+
+		<form method="post">
+
+			<input type="hidden"
+				   asp-for="Id" />
+
+			<input asp-for="GroupName"
+				   class="form-control mb-3" />
+
+			<select asp-for="LeaderId"
+					class="form-control mb-3">
+
+				@foreach (var u in ViewBag.Users)
+				{
+					<option value="@u.Id">
+
+						@u.FullName
+
+					</option>
+				}
+
+			</select>
+
+			<button class="btn btn-warning">
+
+				Update
+
+			</button>
+
+		</form>
+
+	</div>
+
+</div>
